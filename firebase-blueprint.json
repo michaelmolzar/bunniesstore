@@ -1,0 +1,87 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "A user of the floorball ordering platform",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "phoneNumber": { "type": "string" },
+        "role": { "type": "string", "enum": ["member", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role"]
+    },
+    "Jersey": {
+      "title": "Jersey",
+      "description": "A jersey available for order",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "price": { "type": "number" },
+        "sizes": { "type": "array", "items": { "type": "string" } },
+        "imageUrl": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "price", "sizes"]
+    },
+    "Team": {
+      "title": "Team",
+      "description": "A team with assigned player numbers",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "assignedNumbers": { "type": "array", "items": { "type": ["string", "number"] } },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "assignedNumbers"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "A jersey order placed by a member",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userEmail": { "type": "string" },
+        "jerseyId": { "type": "string" },
+        "jerseyName": { "type": "string" },
+        "size": { "type": "string" },
+        "wantsCustomName": { "type": "boolean" },
+        "wantsCustomNumber": { "type": "boolean" },
+        "teamId": { "type": "string" },
+        "teamName": { "type": "string" },
+        "playerName": { "type": "string" },
+        "playerNumber": { "type": ["string", "number"] },
+        "basePrice": { "type": "number" },
+        "customNamePrice": { "type": "number" },
+        "customNumberPrice": { "type": "number" },
+        "totalPrice": { "type": "number" },
+        "status": { "type": "string", "enum": ["pending_payment", "paid", "ordered", "delivered"] },
+        "trackingNumber": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "paidAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "userEmail", "jerseyId", "jerseyName", "size", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "User profiles and roles"
+    },
+    "jerseys/{jerseyId}": {
+      "schema": "Jersey",
+      "description": "Available jerseys"
+    },
+    "orders/{orderId}": {
+      "schema": "Order",
+      "description": "All jersey orders"
+    },
+    "teams/{teamId}": {
+      "schema": "Team",
+      "description": "Teams and their assigned numbers"
+    }
+  }
+}

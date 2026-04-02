@@ -1,0 +1,133 @@
+@import url('https://fonts.googleapis.com/css2?family=Helvetica+Neue:wght@400;500;700&family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #00162B;
+  --color-accent: #DB0A40;
+  --color-highlight: #FFC107;
+  --color-text-primary: #000000;
+  --color-background: #F4F4F4;
+  
+  --font-display: "Oswald", sans-serif;
+  --font-heading: "Oswald", sans-serif;
+  --font-body: "Inter", "Helvetica Neue", Helvetica, sans-serif;
+
+  --radius-lg: 0px;
+  --radius-md: 0px;
+  --radius-sm: 0px;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+.font-hero {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+}
+
+/* Brutalist UI Overrides */
+
+/* Cards */
+.bg-white.shadow-sm.border.border-gray-200,
+.rounded-\[13px\],
+.rounded-\[24px\] {
+  border: 3px solid var(--color-primary) !important;
+  box-shadow: 6px 6px 0px 0px var(--color-primary) !important;
+  border-radius: 0 !important;
+  transition: all 0.2s ease;
+}
+
+.bg-white.shadow-sm.border.border-gray-200:hover,
+.bg-white.rounded-\[13px\]:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px var(--color-primary) !important;
+}
+
+/* Inputs */
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  border: 2px solid var(--color-primary) !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+  transition: all 0.2s ease;
+  background-color: #fff !important;
+}
+
+input:not([type="checkbox"]):not([type="radio"]):focus, select:focus, textarea:focus {
+  border-color: var(--color-accent) !important;
+  outline: none !important;
+  box-shadow: 4px 4px 0px 0px var(--color-accent) !important;
+}
+
+/* Checkboxes */
+input[type="checkbox"] {
+  border: 2px solid var(--color-primary) !important;
+  border-radius: 0 !important;
+  box-shadow: 2px 2px 0px 0px var(--color-primary) !important;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+input[type="checkbox"]:focus {
+  outline: none !important;
+  border-color: var(--color-accent) !important;
+  box-shadow: 2px 2px 0px 0px var(--color-accent) !important;
+}
+
+input[type="checkbox"]:checked {
+  background-color: var(--color-primary) !important;
+  border-color: var(--color-primary) !important;
+}
+
+/* Buttons */
+button {
+  border-radius: 0 !important;
+  text-transform: uppercase;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  border: 2px solid var(--color-primary) !important;
+  transition: all 0.2s ease;
+}
+
+button.bg-primary {
+  box-shadow: 4px 4px 0px 0px var(--color-accent) !important;
+}
+
+button.bg-primary:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--color-accent) !important;
+}
+
+button.bg-primary:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px var(--color-accent) !important;
+}
+
+button.bg-white {
+  box-shadow: 4px 4px 0px 0px var(--color-primary) !important;
+}
+
+button.bg-white:hover:not(:disabled) {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px 0px var(--color-primary) !important;
+}
+
+button.bg-white:active:not(:disabled) {
+  transform: translate(2px, 2px);
+  box-shadow: 0px 0px 0px 0px var(--color-primary) !important;
+}
+
+/* Force all rounded classes to 0 except full for spinners */
+.rounded-\[13px\], .rounded-\[24px\], .rounded-2xl, .rounded-xl, .rounded-lg, .rounded-md, .rounded-sm, .rounded {
+  border-radius: 0 !important;
+}

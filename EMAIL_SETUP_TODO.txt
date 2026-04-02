@@ -1,0 +1,65 @@
+====================================================================
+TO-DO: EINRICHTUNG DES E-MAIL-VERSANDS (FIREBASE TRIGGER EMAIL)
+====================================================================
+
+Damit die E-Mails bei Statusänderungen (Bezahlt, Bestellt, Geliefert) 
+wirklich an die Mitglieder verschickt werden, musst du einmalig 
+die E-Mail-Erweiterung in Firebase einrichten. 
+
+Der Code der App ist bereits perfekt darauf vorbereitet: Er legt 
+die zu sendenden E-Mails in einer Datenbank-Tabelle namens "mail" ab. 
+Die Erweiterung liest diese Tabelle aus und verschickt die E-Mails.
+
+Hier ist die Schritt-für-Schritt-Anleitung:
+
+SCHRITT 1: FIREBASE CONSOLE ÖFFNEN
+--------------------------------------------------------------------
+1. Gehe auf https://console.firebase.google.com/
+2. Wähle dein Projekt aus.
+
+SCHRITT 2: ERWEITERUNG INSTALLIEREN
+--------------------------------------------------------------------
+1. Klicke im linken Menü ganz unten auf "Extensions" (Erweiterungen).
+   (Falls du es nicht siehst, klicke auf "Build" oder "Erstellen", 
+   dort klappt das Menü auf).
+2. Klicke auf "Explore Extensions" (Erweiterungen entdecken).
+3. Suche nach "Trigger Email" (von Firebase).
+4. Klicke auf "Install" (Installieren).
+
+SCHRITT 3: ERWEITERUNG KONFIGURIEREN
+--------------------------------------------------------------------
+Während der Installation wirst du nach einigen Einstellungen gefragt.
+Fülle diese wie folgt aus:
+
+- Cloud Functions location: 
+  Wähle "europe-west3" (Frankfurt) oder "europe-west1" (Belgien).
+
+- SMTP connection URI: 
+  Hier trägst du die Zugangsdaten eures Vereins-E-Mail-Postfachs ein.
+  Das Format sieht so aus:
+  smtps://deine-email@verein.de:dein-passwort@smtp.dein-anbieter.de:465
+  (Achtung: Sonderzeichen im Passwort müssen URL-codiert werden!)
+  Alternativ kannst du Dienste wie SendGrid, Mailgun oder Postmark nutzen.
+
+- Email document collection: 
+  Trage hier exakt das Wort ein: mail
+  (Das ist extrem wichtig, da der Code die E-Mails dorthin speichert!)
+
+- Default FROM address: 
+  Die Absender-Adresse, z.B. "Floorballbunnies Shop <shop@floorballbunnies.at>"
+
+- Default REPLY-TO address: 
+  (Optional) Die Antwort-Adresse, z.B. "vorstand@floorballbunnies.at"
+
+SCHRITT 4: INSTALLATION ABSCHLIESSEN
+--------------------------------------------------------------------
+1. Klicke auf "Install extension".
+2. Warte ca. 3 bis 5 Minuten, bis Firebase die Installation im 
+   Hintergrund abgeschlossen hat.
+
+FERTIG!
+--------------------------------------------------------------------
+Sobald die Installation abgeschlossen ist, läuft alles vollautomatisch.
+Wenn du im Admin-Dashboard den Status einer Bestellung änderst, 
+wird die E-Mail generiert, in die "mail" Collection geschrieben und 
+von der Erweiterung sofort über euren SMTP-Server verschickt.
